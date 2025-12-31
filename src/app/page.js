@@ -7,13 +7,12 @@ export default function Home() {
 	const [person, setPerson] = useState(null);
 	const [strengths, setStrengths] = useState([]);
 	const [matches, setMatches] = useState(0);
-	const [loading, setLoading] = useState(true);
 	const [error, setError] = useState(null);
 
 	useEffect(() => {
 		const fetchGenome = async () => {
 			try {
-				const response = await fetch("http://localhost:4000/genome"); // Your Node endpoint
+				const response = await fetch("http://localhost:4000/genome");
 				if (!response.ok) {
 					throw new Error("Failed to fetch");
 				}
@@ -25,8 +24,6 @@ export default function Home() {
 				setStrengths(strengths);
 			} catch (err) {
 				setError(err.message);
-			} finally {
-				setLoading(false);
 			}
 		};
 
@@ -38,7 +35,7 @@ export default function Home() {
 			try {
 				const response = await fetch(
 					"https://torre.ai/api/suite/opportunities/KWN9n3or"
-				); // Your Node endpoint
+				);
 				if (!response.ok) {
 					throw new Error("Failed to fetch");
 				}
@@ -49,8 +46,6 @@ export default function Home() {
 				setJob(job);
 			} catch (err) {
 				setError(err.message);
-			} finally {
-				setLoading(false);
 			}
 		};
 
@@ -76,15 +71,16 @@ export default function Home() {
 					<section className="flex justify-between">
 						<section>
 							<h2 className="mb-2 text-lg text-teal-500">
-								Your Strengths: {strengths?.length}
+								Your Strengths: {!error && strengths?.length}
 							</h2>
 							<hr className="text-teal-500" />
 							<ul className="space-y-2 mt-5">
-								{strengths?.map((strength, index) => (
-									<li key={index}>
-										{index + 1}. {strength.name} ({strength.proficiency})
-									</li>
-								))}
+								{!error &&
+									strengths?.map((strength, index) => (
+										<li key={index}>
+											{index + 1}. {strength.name} ({strength.proficiency})
+										</li>
+									))}
 							</ul>
 						</section>
 						<section>
@@ -103,10 +99,10 @@ export default function Home() {
 
 							<section>
 								<p className="mb-5">
-									<span className=" text-teal-500">{matches}</span> of your
-									strengths match the{" "}
+									<span className=" text-teal-500">{!error && matches}</span> of
+									your strengths match the{" "}
 									<span className=" text-teal-500">
-										{job?.strengths.length}
+										{!error && job?.strengths.length}
 									</span>{" "}
 									required skills for this job.
 								</p>
